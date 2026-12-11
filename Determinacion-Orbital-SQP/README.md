@@ -250,7 +250,7 @@ Los archivos de resultados originales se conservan para mantener la corresponden
 - La función objetivo no es convexa y la verificación KKT no certifica optimalidad global. El análisis de segundo orden aporta evidencia numérica local para los dos escenarios originales.
 - La continuación de cotas sigue ramas locales; el procedimiento de enumeración del QP crece combinatoriamente con el número de restricciones.
 - La comparación de cantidad de datos no constituye una validación independiente: el RMS total incluye datos de ajuste y la inicialización emplea una ventana de 15 TU.
-- Se conserva una sola realización nominal de ruido. No se realizan experimentos Monte Carlo.
+
 
 ## Referencias
 
