@@ -1,0 +1,168 @@
+\subsection{Cálculo analítico del Jacobiano}
+
+En lugar de aproximar el Jacobiano mediante diferencias finitas, se
+calculan sus entradas mediante diferenciación implícita de la ecuación
+de Kepler y aplicación sucesiva de la regla de la cadena. Se conserva
+la formulación orbital de la segunda entrega.
+
+Sea $\mathrm{d}$ el diferencial respecto a las seis variables
+$x=(a,h,k,p,q,\lambda_0)^T$, manteniendo fijo el instante $t$.
+Como $n=a^{-3/2}$ y $\lambda=\lambda_0+n(t-t_0)$, se tiene
+\begin{equation}
+    \mathrm{d}n=-\frac{3n}{2a}\,\mathrm{d}a,\qquad
+    \mathrm{d}\lambda=\mathrm{d}\lambda_0+(t-t_0)\mathrm{d}n.
+\end{equation}
+
+\subsubsection{Diferenciación implícita de la ecuación de Kepler}
+
+La longitud excéntrica $F$ satisface
+\begin{equation}
+    F-k\sin F+h\cos F-\lambda=0.
+\end{equation}
+Definiendo $D=1-k\cos F-h\sin F$, se obtiene
+\begin{equation}
+    D\geq 1-\sqrt{h^2+k^2}>0
+\end{equation}
+para órbitas elípticas. Por el teorema de la función implícita,
+\begin{equation}
+    \mathrm{d}F=\frac{\mathrm{d}\lambda+\sin F\,\mathrm{d}k
+    -\cos F\,\mathrm{d}h}{D}.
+\end{equation}
+Por tanto, el gradiente de $F$ es
+\begin{equation}
+    \nabla F=\frac{1}{D}
+    \begin{pmatrix}
+        -3n(t-t_0)/(2a)\\
+        -\cos F\\ \sin F\\ 0\\ 0\\ 1
+    \end{pmatrix}.
+\end{equation}
+Aunque $F$ se obtiene resolviendo numéricamente la ecuación de Kepler,
+sus derivadas se evalúan mediante esta expresión analítica, sin
+perturbar las variables de decisión ni diferenciar las iteraciones de Newton.
+
+\subsubsection{Derivadas de la posición y la velocidad}
+
+Sean $S=\sin F$, $C=\cos F$ y
+\begin{equation}
+    \beta=\frac{1}{1+\sqrt{1-h^2-k^2}},\quad
+    A=1-h^2\beta,\quad B=hk\beta,\quad E=1-k^2\beta.
+\end{equation}
+Las coordenadas orbitales y sus derivadas temporales son
+\begin{align}
+    X&=a(AC+BS-k), & Y&=a(ES+BC-h),\\
+    \dot X&=L(BC-AS), & \dot Y&=L(EC-BS),
+    \qquad L=\frac{na}{D}.
+\end{align}
+Para calcular sus diferenciales se utilizan las relaciones
+\begin{align}
+    \mathrm{d}S&=C\,\mathrm{d}F, &
+    \mathrm{d}C&=-S\,\mathrm{d}F,\\
+    \mathrm{d}\beta&=\frac{\beta^2(h\,\mathrm{d}h+k\,\mathrm{d}k)}
+    {\sqrt{1-h^2-k^2}},\\
+    \mathrm{d}A&=-2h\beta\,\mathrm{d}h-h^2\mathrm{d}\beta,\\
+    \mathrm{d}B&=\beta(k\,\mathrm{d}h+h\,\mathrm{d}k)+hk\,\mathrm{d}\beta,\\
+    \mathrm{d}E&=-2k\beta\,\mathrm{d}k-k^2\mathrm{d}\beta,\\
+    \mathrm{d}D&=-C\,\mathrm{d}k-k\,\mathrm{d}C-S\,\mathrm{d}h-h\,\mathrm{d}S,\\
+    \mathrm{d}L&=\frac{a\,\mathrm{d}n+n\,\mathrm{d}a-L\,\mathrm{d}D}{D}.
+\end{align}
+Aplicando la regla del producto se obtiene
+\begin{align}
+    \mathrm{d}X&=(AC+BS-k)\,\mathrm{d}a\\
+    &\quad+a(C\,\mathrm{d}A+A\,\mathrm{d}C+S\,\mathrm{d}B+B\,\mathrm{d}S-\mathrm{d}k),\notag\\
+    \mathrm{d}Y&=(ES+BC-h)\,\mathrm{d}a\\
+    &\quad+a(S\,\mathrm{d}E+E\,\mathrm{d}S+C\,\mathrm{d}B+B\,\mathrm{d}C-\mathrm{d}h),\notag\\
+    \mathrm{d}\dot X&=(BC-AS)\,\mathrm{d}L\\
+    &\quad+L(C\,\mathrm{d}B+B\,\mathrm{d}C-S\,\mathrm{d}A-A\,\mathrm{d}S),\notag\\
+    \mathrm{d}\dot Y&=(EC-BS)\,\mathrm{d}L\\
+    &\quad+L(C\,\mathrm{d}E+E\,\mathrm{d}C-S\,\mathrm{d}B-B\,\mathrm{d}S).\notag
+\end{align}
+
+Sean $s=1+p^2+q^2$ y los vectores de la base orbital
+\begin{equation}
+    \mathbf f=\frac{1}{s}\begin{pmatrix}1-p^2+q^2\\2pq\\-2p\end{pmatrix},
+    \qquad
+    \mathbf g=\frac{1}{s}\begin{pmatrix}2pq\\1+p^2-q^2\\2q\end{pmatrix}.
+\end{equation}
+Con $\mathrm{d}s=2p\,\mathrm{d}p+2q\,\mathrm{d}q$, sus diferenciales son
+\begin{align}
+    \mathrm{d}\mathbf f&=\frac{1}{s}\left[
+    \begin{pmatrix}-2p\,\mathrm{d}p+2q\,\mathrm{d}q\\
+    2q\,\mathrm{d}p+2p\,\mathrm{d}q\\-2\,\mathrm{d}p\end{pmatrix}
+    -\mathbf f\,\mathrm{d}s\right],\\
+    \mathrm{d}\mathbf g&=\frac{1}{s}\left[
+    \begin{pmatrix}2q\,\mathrm{d}p+2p\,\mathrm{d}q\\
+    2p\,\mathrm{d}p-2q\,\mathrm{d}q\\2\,\mathrm{d}q\end{pmatrix}
+    -\mathbf g\,\mathrm{d}s\right].
+\end{align}
+Finalmente, como $\mathbf r=X\mathbf f+Y\mathbf g$ y
+$\mathbf v=\dot X\mathbf f+\dot Y\mathbf g$, se tiene
+\begin{align}
+    \mathrm{d}\mathbf r&=\mathbf f\,\mathrm{d}X+X\,\mathrm{d}\mathbf f
+    +\mathbf g\,\mathrm{d}Y+Y\,\mathrm{d}\mathbf g,\\
+    \mathrm{d}\mathbf v&=\mathbf f\,\mathrm{d}\dot X+\dot X\,\mathrm{d}\mathbf f
+    +\mathbf g\,\mathrm{d}\dot Y+\dot Y\,\mathrm{d}\mathbf g.
+\end{align}
+Estas expresiones permiten obtener las matrices de sensibilidad
+$J_{\mathbf r},J_{\mathbf v}\in\mathbb R^{3\times6}$.
+
+\subsubsection{Derivadas de las observaciones}
+
+Sean $\mathbf u=\mathbf r-\mathbf r_s$ y
+$\mathbf w=\mathbf v-\mathbf v_s$ los vectores topocéntricos.
+Dado que las estaciones no dependen de $x$, sus diferenciales son
+$\mathrm{d}\mathbf u=\mathrm{d}\mathbf r$ y
+$\mathrm{d}\mathbf w=\mathrm{d}\mathbf v$.
+
+Para el radar, el rango y la velocidad radial son
+\begin{equation}
+    \rho=\|\mathbf u\|_2,\qquad
+    \dot\rho=\frac{\mathbf u^T\mathbf w}{\rho}.
+\end{equation}
+Sus diferenciales están dados por
+\begin{align}
+    \mathrm{d}\rho&=\frac{\mathbf u^T\mathrm{d}\mathbf u}{\rho},\\
+    \mathrm{d}\dot\rho&=\frac{\mathbf w^T\mathrm{d}\mathbf u
+    +\mathbf u^T\mathrm{d}\mathbf w-\dot\rho\,\mathrm{d}\rho}{\rho}.
+\end{align}
+Para las observaciones ópticas se define $b=\sqrt{u_x^2+u_y^2}$,
+$\alpha=\operatorname{atan2}(u_y,u_x)$ y
+$\delta=\operatorname{atan2}(u_z,b)$. Esta última expresión es equivalente
+a $\arcsin(u_z/\rho)$ para $\rho>0$. Entonces, para $b>0$,
+\begin{align}
+    \mathrm{d}b&=\frac{u_x\,\mathrm{d}u_x+u_y\,\mathrm{d}u_y}{b},\\
+    \mathrm{d}\alpha&=\frac{u_x\,\mathrm{d}u_y-u_y\,\mathrm{d}u_x}{b^2},\\
+    \mathrm{d}\delta&=\frac{b\,\mathrm{d}u_z-u_z\,\mathrm{d}b}{\rho^2}.
+\end{align}
+
+\subsubsection{Construcción del Jacobiano de los residuos}
+
+Para cada registro se obtiene un bloque de dos filas. En el caso del radar,
+\begin{equation}
+    J_{R_j}(x)=-\begin{pmatrix}
+    \nabla\rho_j^T/\sigma_{R,j}\\
+    \nabla\dot\rho_j^T/\sigma_{\dot R,j}
+    \end{pmatrix}.
+\end{equation}
+En el caso óptico,
+\begin{equation}
+    J_{R_j}(x)=-\begin{pmatrix}
+    \cos(\delta_j^{\mathrm{obs}})\nabla\alpha_j^T/\sigma_{\alpha,j}\\
+    \nabla\delta_j^T/\sigma_{\delta,j}
+    \end{pmatrix}.
+\end{equation}
+El factor $\cos(\delta_j^{\mathrm{obs}})$ es constante respecto a $x$.
+La derivada local del envolvimiento angular es uno fuera del corte en
+$\pm\pi$, donde el residuo angular no es diferenciable. Se mantienen
+las hipótesis geométricas de la segunda entrega: $\rho>0$ y $b>0$.
+
+Al apilar los bloques se construye $J_R\in\mathbb R^{m\times6}$.
+El gradiente y la aproximación de Gauss--Newton se obtienen mediante
+\begin{equation}
+    \nabla f(x)=J_R(x)^TR(x),\qquad
+    \nabla^2f(x)\approx J_R(x)^TJ_R(x).
+\end{equation}
+Los gradientes de las restricciones también se evalúan analíticamente.
+Por tanto, SQP, Levenberg--Marquardt y BFGS utilizan derivadas de primer
+orden analíticas. Las diferencias finitas se conservan exclusivamente
+como referencia de verificación del Jacobiano y para aproximar la
+Hessiana del objetivo en el análisis posterior de segundo orden.

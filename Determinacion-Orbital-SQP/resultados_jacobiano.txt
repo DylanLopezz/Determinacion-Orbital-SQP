@@ -1,0 +1,8 @@
+real            error relativo máximo por columna: 1.972e-08
+circular        error relativo máximo por columna: 9.894e-09
+ecuatorial      error relativo máximo por columna: 1.772e-08
+candidata 1     error relativo máximo por columna: 1.148e-08
+candidata 2     error relativo máximo por columna: 1.232e-08
+candidata 3     error relativo máximo por columna: 1.697e-08
+candidata 4     error relativo máximo por columna: 1.164e-08
+candidata 5     error relativo máximo por columna: 1.803e-08

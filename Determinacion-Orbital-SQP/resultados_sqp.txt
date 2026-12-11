@@ -1,0 +1,48 @@
+
+===== e_max = 0.1 =====
+  W=   1  residuos=  46  iteraciones=  8  rms=     0.738  convergió=True
+  W=   8  residuos=  76  iteraciones=  4  rms=     0.871  convergió=True
+  W=  15  residuos=  90  iteraciones=  3  rms=     0.877  convergió=True
+  W=  25  residuos= 136  iteraciones=  3  rms=     0.896  convergió=True
+  W=  40  residuos= 152  iteraciones=  3  rms=     0.877  convergió=True
+  W=  80  residuos= 286  iteraciones=  2  rms=     0.916  convergió=True
+  W= 120  residuos= 374  iteraciones=  2  rms=     0.911  convergió=True
+Condiciones KKT:
+  f = 155.27   rms = 0.911
+  c  =  -8.18e-02  -1.85e-01  -9.90e-03  -7.36e-03  -1.37e+01
+  mu =   0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.00e+00
+  estacionariedad (relativa) = 8.6e-09
+  factibilidad primal: max c = -7.4e-03
+  factibilidad dual:  min mu = 0.0e+00
+  holgura (relativa a f)     = 0.0e+00
+  KKT completo: True
+  rango de J = 6   condición = 9.5e+01
+Solución x* = [ 1.128856e+00  9.848000e-03 -1.737000e-03  3.346140e-01  3.987760e-01
+  1.919862e+00]
+  e = 0.010000   i = 54.9999 grados
+  error en a = -0.1 m
+  error x* - x_real = -1.8e-08 3.4e-07 -1.1e-07 2.4e-08 -1.2e-06 2.9e-07
+
+===== e_max = 0.008 =====
+  W=   1  residuos=  46  iteraciones=  7  rms=    11.835  convergió=True
+  W=   8  residuos=  76  iteraciones=  4  rms=    23.623  convergió=True
+  W=  15  residuos=  90  iteraciones=  4  rms=    22.830  convergió=True
+  W=  25  residuos= 136  iteraciones=  5  rms=    70.973  convergió=True
+  W=  40  residuos= 152  iteraciones=  3  rms=    96.371  convergió=True
+  W=  80  residuos= 286  iteraciones=  4  rms=   178.781  convergió=True
+  W= 120  residuos= 374  iteraciones=  3  rms=   231.345  convergió=True
+Condiciones KKT:
+  f = 10008304.46   rms = 231.345
+  c  =  -8.19e-02  -1.85e-01   4.15e-15  -7.40e-03  -1.37e+01
+  mu =   0.00e+00   0.00e+00   6.25e+11   0.00e+00   0.00e+00
+  estacionariedad (relativa) = 4.8e-07
+  factibilidad primal: max c = 4.2e-15
+  factibilidad dual:  min mu = 0.0e+00
+  holgura (relativa a f)     = 2.6e-10
+  KKT completo: True
+  rango de J = 6   condición = 9.4e+01
+Solución x* = [ 1.128910e+00  7.855000e-03 -1.514000e-03  3.347790e-01  3.979670e-01
+  1.921782e+00]
+  e = 0.008000   i = 54.9536 grados
+  error en a = 341.6 m
+  error x* - x_real = 5.4e-05 -2.0e-03 2.2e-04 1.7e-04 -8.1e-04 1.9e-03

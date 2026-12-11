@@ -1,0 +1,33 @@
+Comparación desde las 5 órbitas iniciales
+
+metodo cont   RMS<1.1 factibles      f mejor   viol. max  iter. prom    s/prom
+SQP    si      5/5       5/5         155.269    0.00e+00        43.0      0.11
+SQP    no      5/5       5/5         155.269    0.00e+00         6.0      0.03
+LM     si      5/5       5/5         155.269    0.00e+00        19.8      0.03
+LM     no      5/5       5/5         155.269    0.00e+00         5.2      0.01
+BFGS   si      5/5       5/5         155.269    0.00e+00       146.6      0.18
+BFGS   no      5/5       5/5         155.269    0.00e+00        18.0      0.05
+Nota: LM y BFGS no imponen restricciones; RMS<1.1 no implica KKT.
+Las iteraciones no son directamente comparables entre bibliotecas.
+
+ error añadido en a   método  con cont.  sin cont.
+            -300 km   SQP         éxito      falla
+            -300 km   LM          éxito      falla
+            -300 km   BFGS        éxito      falla
+            -100 km   SQP         éxito      éxito
+            -100 km   LM          éxito      éxito
+            -100 km   BFGS        éxito      éxito
+             100 km   SQP         éxito      éxito
+             100 km   LM          éxito      éxito
+             100 km   BFGS        éxito      éxito
+             300 km   SQP         éxito      falla
+             300 km   LM          éxito      falla
+             300 km   BFGS        éxito      falla
+
+Segundo orden con e_max = 0.1: dimensión del subespacio = 6
+  valores propios: 1.49e-01 2.82e-01 4.85e-01 9.17e-01 1.83e+00 2.34e+00
+  segundo orden suficiente: sí
+
+Segundo orden con e_max = 0.008: dimensión del subespacio = 5
+  valores propios: 2.11e-01 4.45e-01 9.21e-01 1.17e+00 2.35e+00
+  segundo orden suficiente: sí
