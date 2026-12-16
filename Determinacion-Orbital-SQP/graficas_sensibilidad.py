@@ -1,6 +1,6 @@
 """Visualización de los resultados de sensibilidad a partir de CSV.
 
-Genera ocho figuras en PNG y SVG sin volver a optimizar. Se distinguen
+Se generna ocho figuras en PNG y SVG sin volver a optimizar. Se distinguen
 RMS ponderado, errores físicos, multiplicadores y actividad de restricciones.
 Las escalas y filtros solo afectan la visualización, no los datos guardados.
 """
