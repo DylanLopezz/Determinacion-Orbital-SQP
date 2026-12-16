@@ -32,6 +32,3 @@ Las seis optimizaciones perturbadas cumplen KKT a la tolerancia de estacionaried
 
 Con 23 observaciones el error RMS de posición en la malla común de 24 h fue 1371.27 m y la condición del Jacobiano fue aproximadamente 34 008. Con 187 observaciones, 11.35 m y 94.83, respectivamente. El error no disminuye de manera estrictamente monótona entre etapas: también influye la geometría y el ruido. Figura 08. Las ventanas son las de continuación original y la selección del inicio utiliza una ventana de 15 TU, por lo que este estudio no es una validación independiente.
 
-## Cómo incorporar sin extender demasiado el documento
-
-Conservar las secciones de teoría, formulación e implementación. Ampliar la sección 6 con los estudios anteriores y elegir 4–6 figuras principales; las demás pueden quedar como material complementario. La simulación utiliza un modelo de dos cuerpos común para generar y estimar; la precisión física no se extrapola a satélites reales. No es necesario añadir algoritmos nuevos ni datos externos.
