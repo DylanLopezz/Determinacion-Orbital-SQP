@@ -1,4 +1,4 @@
-# Resultados para documentar en la entrega
+# Resultados 
 
 ## 6.3. Sensibilidad frente a las restricciones
 
